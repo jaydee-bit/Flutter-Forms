@@ -15,6 +15,9 @@ class _HomeState extends State<Home> {
 
   var _selectedPriority = Priority.low;
 
+  String _title = '';
+  String _description = '';
+
   final List<Todo> todos = [
     const Todo(
       title: 'Buy milk',
@@ -67,6 +70,9 @@ class _HomeState extends State<Home> {
                       } 
                       return null;
                     },
+                    onSaved: (value){
+                      _title = value!;
+                    },
                   ),
 
                   //description
@@ -81,6 +87,9 @@ class _HomeState extends State<Home> {
                       }
                       return null;
                     },
+                    onSaved: (value) {
+                      _description = value!;
+                    }
                   ),
 
                   //priority
@@ -99,13 +108,23 @@ class _HomeState extends State<Home> {
                       setState(() {
                         _selectedPriority = value!;
                       });
-                    }
-                    ),
+                    },
+                
+                  ),
 
                   //submit buttom
                   const SizedBox(height: 20,),
                   FilledButton(onPressed: (){
-                    _formGlobalKey.currentState!.validate();
+                    if (_formGlobalKey.currentState!.validate()){
+                      _formGlobalKey.currentState!.save();
+                      setState(() {
+                        todos.add(Todo(
+                          title: _title, 
+                          description: _description, 
+                          priority: _selectedPriority)
+                          );
+                      });
+                    }
                   }, 
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.blue,
