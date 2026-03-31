@@ -11,7 +11,7 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
 
-  final TextEditingController _emailContoller = TextEditingController();
+  final _formGlobalKey = GlobalKey<FormState>();
 
   final List<Todo> todos = [
     const Todo(
@@ -46,19 +46,60 @@ class _HomeState extends State<Home> {
             Expanded(child: TodoList(todos: todos)),
 
             // form stuff below here
-            TextField(
-              controller: _emailContoller,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                label: Text('Email:')
-              ),
-            ),
+            //Form Widget
+            Form(
+              key: _formGlobalKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
 
-              const SizedBox(height: 10),
-              FilledButton(onPressed: (){
-                print(_emailContoller.text.trim());
-              }, 
-              child: const Text('prints the email')),
+                  //title
+                  TextFormField(
+                    maxLength: 20,
+                    decoration: const InputDecoration(
+                      label: Text('Todo Title'),
+                    ),
+                    validator: (value){
+                      if (value == null || value.isEmpty) {
+                        return 'You must enter a value for title';
+                      } 
+                      return null;
+                    },
+                  ),
+
+                  //description
+                  TextFormField(
+                    maxLength: 50,
+                    decoration: const InputDecoration(
+                      label: Text('Description'),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty || value.length < 5) {
+                        return 'You must enter a description at leas 5 chars long';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  //priority
+
+                  //submit buttom
+                  const SizedBox(height: 10,),
+                  FilledButton(onPressed: (){
+                    _formGlobalKey.currentState!.validate();
+                  }, 
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4)
+                    )
+                    ),
+                  child: const Text('Add'),
+                  ),
+                ],
+              )
+              )
 
           ],
         ),
