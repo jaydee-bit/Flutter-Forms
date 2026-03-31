@@ -13,6 +13,8 @@ class _HomeState extends State<Home> {
 
   final _formGlobalKey = GlobalKey<FormState>();
 
+  var _selectedPriority = Priority.low;
+
   final List<Todo> todos = [
     const Todo(
       title: 'Buy milk',
@@ -82,9 +84,26 @@ class _HomeState extends State<Home> {
                   ),
 
                   //priority
+                  DropdownButtonFormField(
+                    initialValue: _selectedPriority,
+                    decoration: const InputDecoration(
+                      label: Text('Priority'),
+                    ),
+                    items: Priority.values.map((p){
+                      return DropdownMenuItem(
+                        value: p,
+                        child: Text(p.title),
+                      );
+                    }).toList(),
+                    onChanged:(value){
+                      setState(() {
+                        _selectedPriority = value!;
+                      });
+                    }
+                    ),
 
                   //submit buttom
-                  const SizedBox(height: 10,),
+                  const SizedBox(height: 20,),
                   FilledButton(onPressed: (){
                     _formGlobalKey.currentState!.validate();
                   }, 
